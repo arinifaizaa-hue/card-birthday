@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <!-- Menggunakan font estetik mirip tulisan tangan -->
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+    font-family: 'Poppins', sans-serif;
+    /* Gabungan 3 warna biru estetik */
+    background: linear-gradient(-45deg, #b5c99a, #ffdee9, #e0f2fe, #fef08a);
+    background-size: 400% 400%;
+    animation: gradientBergerak 10s ease infinite; /* 👈 Mengatur kecepatan animasi (10 detik) */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Rumus animasi untuk menggerakkan posisi warna latar */
+@keyframes gradientBergerak {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+        /* Container dibuat seukuran layar HP agar presisi */
+        .phone-container {
+            width: 100%;
+            max-width: 412px;
+            height: 100vh;
+            max-height: 850px;
+            background-color: #edf2f7;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            border-radius: 12px;
+        }
+        
+        /* Font khusus untuk judul ucapan */
+        .handwritten {
+            font-family: 'Caveat', cursive;
+            font-size: 2.5rem;
+            color: #4a4a4a;
+            line-height: 1.2;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .sub-text {
+            font-size: 0.95rem;
+            color: #718096;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        /* Sistem Screen (Halaman) */
+        .screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex-grow: 1;
+            width: 100%;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Komponen Ilustrasi Cupcake & Lilin */
+        .cake-wrapper {
+            position: relative;
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .cupcake {
+            font-size: 5rem;
+            display: block;
+        }
+
+        .candle {
+            font-size: 2.5rem;
+            position: absolute;
+            top: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: all 0.3s ease;
+        }
+
+        .candle.blown {
+            opacity: 0.3;
+            transform: translateX(-50%) scaleY(0.7);
+        }
+
+        /* Tombol Utama */
+        .btn-custom {
+            background-color: #f6e05e;
+            color: #4a5568;
+            border: 2px solid #ecc94b;
+            padding: 10px 25px;
+            font-weight: 600;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            margin-top: 20px;
+        }
+
+        .btn-custom:active {
+            transform: scale(0.95);
+        }
+
+        /* Navigasi / Kontrol Bawah */
+        .controls-footer {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: auto;
+            padding-top: 20px;
+        }
+
+        .btn-circle {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 2px solid #cbd5e0;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        /* Grid Pilihan Hadiah (Screen 3) */
+        .gift-grid {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            margin-top: 30px;
+        }
+
+        .gift-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .gift-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gift-icon {
+            font-size: 3.5rem;
+            margin-bottom: 8px;
+        }
+
+        /* Tampilan Surat (Screen 4) */
+        .envelope-container {
+            background-color: #fff;
+            border: 2px solid #feb2b2;
+            border-radius: 12px;
+            padding: 20px;
+            width: 100%;
+            box-shadow: 0 4px 15px rgba(241, 139, 139, 0.2);
+            text-align: left;
+            position: relative;
+        }
+
+        .envelope-header {
+            font-size: 0.85rem;
+            color: #a0aec0;
+            border-bottom: 1px dashed #feb2b2;
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+        }
+
+        /* Tampilan Pemutar Musik (Screen 5) */
+        .music-player {
+            background: linear-gradient(135deg, #f6ad55, #ed8936);
+            border-radius: 15px;
+            padding: 20px;
+            width: 90%;
+            color: white;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(237, 137, 54, 0.3);
+        }
+
+        .disc-animation {
+            font-size: 4rem;
+            margin: 15px 0;
+            display: inline-block;
+        }
+        
+        .rotating {
+            animation: rotate 3s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Tampilan Galeri Foto (Screen 6) */
+        .photo-collage {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            width: 100%;
+        }
+
+        .photo-box {
+            background-color: #cbd5e0;
+            background-size: cover;
+            background-position: center;
+            border-radius: 6px;
+            aspect-ratio: 1;
+            border: 2px solid white;
+        }
+        .photo-box.large {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="phone-container">
+
+        <!-- SCREEN 1: TIUP LILIN (1782120548412.jpeg) -->
+        <div id="screen1" class="screen active">
+            <h1 class="handwritten">Eh ada yg<br>ultah nih...</h1>
+            <div class="cake-wrapper">
+                <div id="flame" class="candle">🔥</div>
+                <div class="candle">🕯️</div>
+                <div class="cupcake">🧁</div>
+            </div>
+            <p class="sub-text">"Jangan cuma dilihatin... Tiup"</p>
+            <button class="btn-custom" onclick="tiupLilin()">💨 TIUPPP 💨</button>
+        </div>
+
+        <!-- SCREEN 2: HBD UTAMA (1000191896.jpg) -->
+        <div id="screen2" class="screen">
+            <h1 class="handwritten">Happy Birthday<br>rizaaa kribo!</h1>
+
+            <div class="cake-wrapper">
+                <div class="cupcake">🧁</div>
+            </div>
+            <p class="sub-text" style="font-weight: 600;"> selamat bertambah usia! 🎉</p>
+            <button class="btn-custom" onclick="changeScreen(3)">LANJUT...</button>
+        </div>
+
+        <!-- SCREEN 3: MENU PILIHAN HADIAH (1000191898.jpg) -->
+        <div id="screen3" class="screen">
+            <p class="sub-text" style="font-size: 1.1rem;">3 hal yang ingin kamu buka? :)</p>
+            
+            <div class="gift-grid">
+                <div class="gift-item" onclick="changeScreen(4)">
+                    <span class="gift-icon">📩</span>
+                    <span class="sub-text">Surat</span>
+                </div>
+                <div class="gift-item" onclick="changeScreen(5)">
+                    <span class="gift-icon">🎧</span>
+                    <span class="sub-text">Musik</span>
+                </div>
+                <div class="gift-item" onclick="changeScreen(6)">
+                    <span class="gift-icon">📸</span>
+                    <span class="sub-text">Foto</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN 4: ISI SURAT (1000191899.jpg) -->
+        <div id="screen4" class="screen">
+            <div class="envelope-container">
+                <div class="envelope-header">
+                    <p>To: rizaaa plenger</p>
+                    <p>From: arini imut,baik,lucu dan menggemaskan</p>
+                </div>
+                <h3 class="handwritten" style="font-size: 1.8rem; text-align: left; margin-bottom: 10px;">Happy Birthday rizaaa ❤️</h3>
+                <p style="font-size: 0.85rem; color: #4a4a4a; line-height: 1.6;">
+                    Semoga di usia mu yang sekarang dapat menjadikan kepribadian yang lebih baik dan lancar berbahasa inggris hahaha, dan semoga setiap langkahmu membawa kabahagian, semangat terus ya kalau kurang semangat kan bisa telpon aku wkwk, kalau waktu bisa diputar 1000x pun aku ga nyesel pernah kenal orang kaya kau walaupun plenger but you always make me laugh, makasih ya riza udh menjadi teman cerita setiap malam apapun tujuan hidupmu kedepannya im always with you. ✨
+                </p>
+            </div>
+            
+            <div class="controls-footer">
+                <button class="btn-circle" onclick="changeScreen(3)">🔄</button>
+            </div>
+        </div>
+
+        
+        <div id="screen5" class="screen">
+            <div class="music-player">
+                <p style="font-size: 0.8rem; opacity: 0.8;">The 1975 - About You (Official) (128)</p>
+                <audio id="bgm" src="aboutyou.mp3" type="audio/mp3" controls></audio>
+                <div id="disc" class="disc-animation">📻</div>
+                <p style="font-size: 0.75rem; margin-top: 10px; line-height: 1.4;">
+                    Semoga dengan memutar musik ini, hari kamu jadi lebih bersemangat,dan penuh dengan hal-hal kecil yang bikin kamu tersenyum.
+                </p>
+            </div>
+
+            <div class="controls-footer">
+    <button class="btn-circle" onclick="changeScreen(3)">🔄</button>
+                 <button class="btn-circle" onclick="document.getElementById('bgm').play()">▶️</button>
+        </div>
+        </div>
+
+        <!-- SCREEN 6: KUMPULAN FOTO (1000191901.jpg) -->
+        <div id="screen6" class="screen">
+            <p class="sub-text" style="font-style: italic; margin-bottom: 15px;">"foto kau sendiri, kalau berdua mungkin nanti wkwk"</p>
+            
+            <div class="photo-collage">
+                <!-- Kamu bisa mengganti URL gambar di bawah ini dengan foto aslimu -->
+                <div class="photo-box large" style="background-image: url('foto5.jpeg');"></div>
+                <div class="photo-box" style="background-image: url(kribo.jpeg);"></div>
+                <div class="photo-box" style="background-image: url('foto1.jpeg');"></div>
+                <div class="photo-box" style="background-image: url('foto2.jpeg');"></div>
+                <div class="photo-box" style="background-image: url('foto3.jpeg');"></div>
+                <div class="photo-box" style="background-image: url('foto4.jpeg');"></div>
+            </div>
+
+            <div class="controls-footer">
+                <button class="btn-circle" onclick="changeScreen(3)">🔄</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- JAVASCRIPT UNTUK INTERAKSI -->
+    <script>
+        // Fungsi untuk berpindah halaman (screen)
+        function changeScreen(screenNumber) {
+            // Sembunyikan semua screen
+            const screens = document.querySelectorAll('.screen');
+            screens.forEach(screen => screen.classList.remove('active'));
+
+            // Tampilkan screen yang dituju
+            document.getElementById('screen' + screenNumber).classList.add('active');
+        }
+
+        // Logika meniup lilin di Screen 1
+        function tiupLilin() {
+            const flame = document.getElementById('flame');
+            flame.classList.add('blown'); // Animasi lilin mati
+            
+            // Beri jeda sebentar lalu pindah otomatis ke ucapan utama (Screen 2)
+            setTimeout(() => {
+                changeScreen(2);
+            }, 1000);
+        }
+
+        // Logika tombol play/pause di bagian musik
+        let isPlaying = false;
+        function togglePlay() {
+            const disc = document.getElementById('disc');
+            isPlaying = !isPlaying;
+            
+            if(isPlaying) {
+                disc.classList.add('rotating');
+                alert("Musik diputar! (Kamu bisa pasang link file musik asli di tag <audio> kodingan)");
+            } else {
+                disc.classList.remove('rotating');
+            }
+        }
+    </script>
+</body>
+</html>
